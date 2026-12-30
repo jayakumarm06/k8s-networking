@@ -36,28 +36,28 @@ spec:
           ports:
             - name: liveness-port
               containerPort: 8080
-          # we are giving 5 minutes to start the application
-          startupProbe:
-            httpGet:
-              path: /health
-              port: liveness-port
-            periodSeconds: 5
-            timeoutSeconds: 3
-            failureThreshold: 30 # up to 150s to start
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: liveness-port
-            periodSeconds: 10
-            timeoutSeconds: 3
-            failureThreshold: 3
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: liveness-port
-            periodSeconds: 10
-            timeoutSeconds: 3
-            failureThreshold: 3
+          # # we are giving 5 minutes to start the application
+          # startupProbe:
+          #   httpGet:
+          #     path: /health
+          #     port: liveness-port
+          #   periodSeconds: 5
+          #   timeoutSeconds: 3
+          #   failureThreshold: 30 # up to 150s to start
+          # readinessProbe:
+          #   httpGet:
+          #     path: /health
+          #     port: liveness-port
+          #   periodSeconds: 10
+          #   timeoutSeconds: 3
+          #   failureThreshold: 3
+          # livenessProbe:
+          #   httpGet:
+          #     path: /health
+          #     port: liveness-port
+          #   periodSeconds: 10
+          #   timeoutSeconds: 3
+          #   failureThreshold: 3
 
           envFrom:
             - configMapRef:
