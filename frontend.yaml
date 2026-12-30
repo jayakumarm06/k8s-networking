@@ -222,3 +222,25 @@ spec:
             name: frontend # app-1 service get the endpoints and add them to target group
             port:
               number: 80
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend
+  namespace: roboshop
+spec:
+  podSelector:
+    matchLabels:
+      component: frontend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - ipBlock:
+            cidr: 192.168.32.0/19
+        - ipBlock:
+            cidr: 192.168.0.0/19
+      ports:
+        - protocol: TCP
+          port: 80
