@@ -66,10 +66,10 @@ spec:
                 name: catalogue
           resources:
             requests:
-              cpu: "50m"
+              cpu: "100m"
               memory: "128Mi"
             limits:
-              cpu: "75m"
+              cpu: "300m"
               memory: "256Mi"
 
 ---
