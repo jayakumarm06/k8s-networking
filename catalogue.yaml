@@ -102,10 +102,10 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              role: frontend
+              component: frontend
         - podSelector:
             matchLabels:
-              role: cart
+              component: cart
       ports:
         - protocol: TCP
           port: 8080

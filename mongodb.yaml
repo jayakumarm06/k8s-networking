@@ -65,10 +65,10 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              role: catalogue
+              component: catalogue
         - podSelector:
             matchLabels:
-              role: user
+              component: user
       ports:
         - protocol: TCP
           port: 27017
